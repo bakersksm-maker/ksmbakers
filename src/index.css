@@ -1,0 +1,138 @@
+/* Creamy Cake Pops - Design System & Global Styles */
+
+:root {
+  /* Colors - Full Pastel Pink Theme */
+  --bg-cream: #FFF5F7;           /* Soft pastel pink background */
+  --text-dark: #3B1A2E;          /* Deep plum (pink-tinted, no brown) */
+  --text-muted: #9E6B82;         /* Dusty rose / muted pink */
+  --accent-rust: #E0608A;        /* Vivid rose-pink accent */
+  --bg-dark-brown: #7A2249;      /* Deep magenta/fuchsia — replaces all dark browns */
+  --bg-dark-brown-light: #8E2D57; /* Lighter deep pink highlight */
+  --border-light: rgba(122, 34, 73, 0.08);
+  --border-medium: rgba(122, 34, 73, 0.15);
+  --white: #FFFFFF;
+
+  /* Fonts */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Transitions */
+  --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.2s ease;
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--bg-cream);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Typography Selection */
+::selection {
+  background-color: var(--accent-rust);
+  color: var(--bg-cream);
+}
+
+/* Font styles */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+p, span, a, button, label {
+  font-family: var(--font-sans);
+}
+
+/* Button & Link Reset */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-medium);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Animations & Utility Classes */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.text-accent {
+  color: var(--accent-rust);
+}
+
+.italic {
+  font-style: italic;
+}
+
+.uppercase-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* App layouts & containers */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+}
