@@ -1,18 +1,28 @@
-/* Creamy Cake Pops - Design System & Global Styles */
+/* KSM Baking - Design System & Global Styles */
 
 :root {
-  /* Colors - Full Pastel Pink Theme */
-  --bg-cream: #FFF5F7;           /* Soft pastel pink background */
-  --text-dark: #3B1A2E;          /* Deep plum (pink-tinted, no brown) */
-  --text-muted: #9E6B82;         /* Dusty rose / muted pink */
-  --accent-rust: #E0608A;        /* Vivid rose-pink accent */
-  --bg-dark-brown: #7A2249;      /* Deep magenta/fuchsia — replaces all dark browns */
-  --bg-dark-brown-light: #8E2D57; /* Lighter deep pink highlight */
-  --border-light: rgba(122, 34, 73, 0.08);
-  --border-medium: rgba(122, 34, 73, 0.15);
+  /* Colors - Pastel Pink & Cream Theme for KSM Baking */
+  --bg-pink-light: #FFF5F7;      /* Very soft pastel pink background */
+  --bg-cream: #FFFDF9;           /* Pure warm cream background */
+  --bg-card: #FFFFFF;            /* White card background */
+  
+  --text-dark: #3b1429;          /* Deep rich plum/dark chocolate for headings */
+  --text-light: #FFF5F7;         /* Soft cream text for dark overlays */
+  --text-muted: #8c687b;         /* Dusty rose/mauve for muted text */
+  
+  --accent-pink: #e0608a;        /* Main vibrant pastel pink accent */
+  --accent-pink-dark: #b84066;   /* Deeper pink accent */
+  --accent-gold: #d4af37;        /* Classic gold for highlights */
+  --accent-red: #e03e53;         /* Heart red */
+  
+  --border-light: rgba(224, 96, 138, 0.1);   /* Soft pink tint border */
+  --border-medium: rgba(224, 96, 138, 0.25); /* Medium rose border */
+  --border-heavy: #e0608a;                    /* Solid pink border */
+  
   --white: #FFFFFF;
 
   /* Fonts */
+  --font-title: 'Cinzel', 'Playfair Display', serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
@@ -30,7 +40,7 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-cream);
+  background-color: var(--bg-pink-light);
   color: var(--text-dark);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -39,7 +49,7 @@ html {
 
 body {
   overflow-x: hidden;
-  background-color: var(--bg-cream);
+  background-color: var(--bg-pink-light);
 }
 
 #root {
@@ -50,15 +60,16 @@ body {
 
 /* Typography Selection */
 ::selection {
-  background-color: var(--accent-rust);
-  color: var(--bg-cream);
+  background-color: var(--accent-pink);
+  color: var(--white);
 }
 
 /* Font styles */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif);
-  font-weight: 500;
+  font-family: var(--font-title);
+  font-weight: 600;
   line-height: 1.1;
+  color: var(--text-dark);
 }
 
 p, span, a, button, label {
@@ -85,19 +96,23 @@ button {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-cream);
+  background: var(--bg-pink-light);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-medium);
+  background: rgba(224, 96, 138, 0.2);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+  background: var(--accent-pink);
 }
 
 /* Animations & Utility Classes */
+.font-title {
+  font-family: var(--font-title);
+}
+
 .font-serif {
   font-family: var(--font-serif);
 }
@@ -107,7 +122,7 @@ button {
 }
 
 .text-accent {
-  color: var(--accent-rust);
+  color: var(--accent-pink);
 }
 
 .italic {

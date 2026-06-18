@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-import logoImg from '../assets/logo.jpg';
+import { Menu, X, ChefHat } from 'lucide-react';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -21,10 +20,10 @@ export default function Header() {
   }, []);
 
   const navItems = [
-    { label: 'Shop', href: '#shop' },
-    { label: 'Custom Cakes', href: '#custom-cakes' },
+    { label: 'Home', href: '#' },
+    { label: 'Menu', href: '#menu' },
     { label: 'Testimonials', href: '#reviews' },
-    { label: 'Visit', href: '#visit' }
+    { label: 'Contact', href: '#contact' }
   ];
 
   return (
@@ -36,8 +35,8 @@ export default function Header() {
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       >
         <a href="#" className="logo">
-          <img src={logoImg} alt="Creamy Cake Pops Logo" className="logo-img" />
-          Creamy <span>Cake Pops</span>
+          <ChefHat size={32} className="logo-icon text-accent" />
+          KSM <span className="logo-span">Baking</span>
         </a>
 
         <div className="nav-links">
@@ -56,7 +55,7 @@ export default function Header() {
         </div>
 
         <motion.a
-          href="#custom-cakes"
+          href="#contact"
           className="order-btn"
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -64,7 +63,7 @@ export default function Header() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
-          Order
+          Call to Order
         </motion.a>
 
         <button
@@ -108,7 +107,7 @@ export default function Header() {
             ))}
 
             <motion.a
-              href="#custom-cakes"
+              href="#contact"
               className="order-btn"
               style={{ display: 'block', fontSize: '1.2rem', marginTop: '2rem', textAlign: 'center' }}
               onClick={() => setMobileMenuOpen(false)}
@@ -116,7 +115,7 @@ export default function Header() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4, delay: 0.4 }}
             >
-              Order
+              Call to Order
             </motion.a>
           </motion.div>
         )}
